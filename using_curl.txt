@@ -3,3 +3,43 @@ curl -X POST http://localhost:4000/graphql   -H "Content-Type: application/json"
     "variables": { "getBookId": "1" }
   }'
 {"data":{"getBook":{"id":"1","pages":309,"title":"Harry Potter and the Sorcerer's Stone"}}}
+
+
+# Using expolrer in gql
+
+query Query($getBookId: ID!) {
+  getBook(id: $getBookId) {
+    id
+    pages
+    title
+  }
+}
+# Query Variables
+{
+  "getBookId": "3"
+}
+
+mutation AddBook($title: String!, $authorId: ID!) {
+  addBook(title: $title, authorId: $authorId) {
+    id
+    title
+    author {
+      id
+      name
+    }
+  }
+}
+
+# Query variables 
+{
+  "title": "The Great Gatsby",
+  "authorId": "42"
+}
+
+
+curl -X POST https://example.com/graphql \
+  -H "Content-Type: application/json" \
+  -d '{
+    "query": "mutation AddBook($title: String!, $authorId: ID!) { addBook(title: $title, authorId: $authorId) { id title author { id name } } }",
+    "variables": { "title": "The Great Gatsby", "authorId": "2" }
+  }'
